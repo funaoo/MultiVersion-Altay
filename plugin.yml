@@ -3,7 +3,7 @@ name: MultiVersion
 version: "1.0"
 api: 5.0.0
 mcpe-protocol:
-- 2225
+- 2259
 - 844
 - 84
 main: lol\Loader

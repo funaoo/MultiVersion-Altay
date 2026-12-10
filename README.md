@@ -10,11 +10,11 @@ This plugin runs on [Altay](https://github.com/altayofficial). It will not work 
 
 ## Supported versions
 
-| Version  | Protocol | Notes                      |
-|----------|----------|----------------------------|
-| Latest   | 2225     | Native server version      |
-| 1.21.114 | 844      | Normal Xbox authentication |
-| 0.15.10  | 84       | No Xbox authentication     |
+| Version  | Protocol | Notes                         |
+|----------|----------|-------------------------------|
+| 1.26.70  | 2259     | Latest, native server version |
+| 1.21.114 | 844      | Normal Xbox authentication    |
+| 0.15.10  | 84       | No Xbox authentication        |
 
 ## Installation
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace lol\network\diagnostic;
 
+use lol\MultiVersionAPI;
 use lol\network\NetworkSession;
 use pocketmine\Server;
 use Symfony\Component\Filesystem\Path;
@@ -73,7 +74,7 @@ final class BadPacketReportWriter {
 		$protocol = $session->safeProtocol();
 		$protocolId = $context?->protocolId ?? $protocol?->getProtocolId();
 		$wrapperClass = $context?->wrapperClass ?? ($protocol !== null ? $protocol::class : null);
-		$mappedVersion = self::resolveBedrockVersion($protocolId);
+		$mappedVersion = $protocolId === null ? null : MultiVersionAPI::getVersionName($protocolId);
 
 		$lines = [];
 		$lines[] = "MultiVersion - Bad Packet Report";
@@ -130,18 +131,5 @@ final class BadPacketReportWriter {
 			$result .= ($char >= "a" && $char <= "z") || ($char >= "A" && $char <= "Z") || ($char >= "0" && $char <= "9") ? $char : "-";
 		}
 		return $result;
-	}
-
-	private static function resolveBedrockVersion(?int $protocolId) : ?string {
-		if ($protocolId === null) {
-			return null;
-		}
-
-		return match ($protocolId) {
-			84 => "0.15.10",
-			844 => "1.21.114",
-			2225 => "1.26.60",
-			default => null,
-		};
 	}
 }

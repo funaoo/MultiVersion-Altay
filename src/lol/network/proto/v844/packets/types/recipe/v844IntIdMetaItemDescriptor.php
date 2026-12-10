@@ -31,11 +31,11 @@ final class v844IntIdMetaItemDescriptor implements ItemDescriptor
 
 	public function getTypeId() : int
 	{
-		throw new LogicException(self::class . " is 844-specific and has no equivalent on Altay's own (2193) wire; it must only be consumed by v844CommonTypes::putRecipeIngredient()");
+		throw new LogicException(self::class . " is 844-specific and has no equivalent on Altay's own wire; it must only be consumed by v844CommonTypes::putRecipeIngredient()");
 	}
 
 	public function write(ByteBufferWriter $out) : void
 	{
-		throw new LogicException(self::class . " is 844-specific and has no equivalent on Altay's own (2193) wire; it must only be consumed by v844CommonTypes::putRecipeIngredient()");
+		throw new LogicException(self::class . " is 844-specific and has no equivalent on Altay's own wire; it must only be consumed by v844CommonTypes::putRecipeIngredient()");
 	}
 }

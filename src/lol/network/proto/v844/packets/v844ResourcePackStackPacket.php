@@ -19,6 +19,8 @@ class v844ResourcePackStackPacket extends ResourcePackStackPacket
 
 	protected array $behaviorPackStack = [];
 
+	private bool $editorPacksEnabled = false;
+
 	public static function fromLatest(ResourcePackStackPacket $pk) : self
 	{
 		$npk = new self();
@@ -26,7 +28,6 @@ class v844ResourcePackStackPacket extends ResourcePackStackPacket
 		$npk->mustAccept = $pk->mustAccept;
 		$npk->baseGameVersion = v844ProtocolInfo::MINECRAFT_VERSION_NETWORK;
 		$npk->experiments = $pk->experiments;
-		$npk->useVanillaEditorPacks = $pk->useVanillaEditorPacks;
 		return $npk;
 	}
 
@@ -45,7 +46,7 @@ class v844ResourcePackStackPacket extends ResourcePackStackPacket
 
 		$this->baseGameVersion = CommonTypes::getString($in);
 		$this->experiments = Experiments::read($in);
-		$this->useVanillaEditorPacks = CommonTypes::getBool($in);
+		$this->editorPacksEnabled = CommonTypes::getBool($in);
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void
@@ -64,6 +65,6 @@ class v844ResourcePackStackPacket extends ResourcePackStackPacket
 
 		CommonTypes::putString($out, $this->baseGameVersion);
 		$this->experiments->write($out);
-		CommonTypes::putBool($out, $this->useVanillaEditorPacks);
+		CommonTypes::putBool($out, $this->editorPacksEnabled);
 	}
 }

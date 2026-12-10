@@ -13,7 +13,6 @@ use lol\network\mcpe\MVRuntimeIdToStateId;
 use lol\network\proto\latest\LatestProtocol;
 use lol\network\proto\v844\packets\v844ActorEventPacket;
 use lol\network\proto\v844\packets\v844AddItemActorPacket;
-use lol\network\proto\v844\packets\v844AddVolumeEntityPacket;
 use lol\network\proto\v844\packets\v844AnimatePacket;
 use lol\network\proto\v844\packets\v844AnvilDamagePacket;
 use lol\network\proto\v844\packets\v844AvailableCommandsPacket;
@@ -68,7 +67,6 @@ use pocketmine\crafting\CraftingManager;
 use pocketmine\inventory\CreativeInventory;
 use pocketmine\network\mcpe\protocol\ActorEventPacket;
 use pocketmine\network\mcpe\protocol\AddItemActorPacket;
-use pocketmine\network\mcpe\protocol\AddVolumeEntityPacket;
 use pocketmine\network\mcpe\protocol\AnimatePacket;
 use pocketmine\network\mcpe\protocol\AnvilDamagePacket;
 use pocketmine\network\mcpe\protocol\AvailableActorIdentifiersPacket;
@@ -185,13 +183,13 @@ class v844Protocol extends LatestProtocol
 
 	private function fallbackOutcoming(ClientboundPacket $packet) : ?ClientboundPacket
 	{
-		v844Debug::logOnce("out:" . $packet::class, "outcoming", "no v844 translation for " . $packet->getName() . " (pid " . $packet->pid() . "), forwarding with the 2193 layout");
+		v844Debug::logOnce("out:" . $packet::class, "outcoming", "no v844 translation for " . $packet->getName() . " (pid " . $packet->pid() . "), forwarding with the latest layout");
 		return parent::outcoming($packet);
 	}
 
 	private function fallbackIncoming(ServerboundPacket $packet) : ?ServerboundPacket
 	{
-		v844Debug::logOnce("in:" . $packet::class, "incoming", "no v844 translation for " . $packet->getName() . " (pid " . $packet->pid() . "), decoded with the 2193 layout");
+		v844Debug::logOnce("in:" . $packet::class, "incoming", "no v844 translation for " . $packet->getName() . " (pid " . $packet->pid() . "), decoded with the latest layout");
 		return parent::incoming($packet);
 	}
 
@@ -260,7 +258,7 @@ class v844Protocol extends LatestProtocol
 		}
 
 		if ($packet instanceof ClientboundUpdateSoundDataPacket) {
-			v844Debug::logOnce("out:" . $packet::class, "outcoming", "dropping " . $packet->getName() . " (pid " . $packet->pid() . "): 2193 layout has no 844 equivalent");
+			v844Debug::logOnce("out:" . $packet::class, "outcoming", "dropping " . $packet->getName() . " (pid " . $packet->pid() . "): latest layout has no 844 equivalent");
 			return null;
 		}
 
@@ -274,7 +272,6 @@ class v844Protocol extends LatestProtocol
 			$packet instanceof BlockEventPacket => v844BlockEventPacket::fromLatest($packet),
 			$packet instanceof BossEventPacket => v844BossEventPacket::fromLatest($packet),
 			$packet instanceof BlockActorDataPacket => v844BlockActorDataPacket::fromLatest($packet),
-			$packet instanceof AddVolumeEntityPacket => v844AddVolumeEntityPacket::fromLatest($packet),
 			$packet instanceof AnvilDamagePacket => v844AnvilDamagePacket::fromLatest($packet),
 			$packet instanceof OpenSignPacket => v844OpenSignPacket::fromLatest($packet),
 			$packet instanceof InventoryTransactionPacket => v844InventoryTransactionPacket::fromLatest($packet),

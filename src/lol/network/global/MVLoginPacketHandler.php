@@ -33,6 +33,7 @@ use pocketmine\network\mcpe\protocol\RequestNetworkSettingsPacket;
 use pocketmine\network\mcpe\protocol\types\login\AuthenticationType;
 use pocketmine\network\mcpe\protocol\types\login\clientdata\ClientData;
 use pocketmine\network\mcpe\protocol\types\login\clientdata\ClientDataToSkinDataHelper;
+use pocketmine\network\mcpe\protocol\types\SctpRecoveryProfile;
 use pocketmine\network\PacketHandlingException;
 use pocketmine\player\Player;
 use pocketmine\player\PlayerInfo;
@@ -83,7 +84,8 @@ class MVLoginPacketHandler extends LoginPacketHandler {
 			$this->session->getCompressor()->getNetworkId(),
 			false,
 			0,
-			0
+			0,
+			SctpRecoveryProfile::DEFAULT
 		));
 		($this->onSucess)();
 

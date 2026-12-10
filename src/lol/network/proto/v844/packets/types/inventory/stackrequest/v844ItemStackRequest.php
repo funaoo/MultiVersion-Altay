@@ -114,7 +114,7 @@ final class v844ItemStackRequest
 				v844Debug::logOnce(
 					"stackrequest:bundle:" . $legacyTypeId,
 					"ItemStackRequest",
-					"dropping bundle action (legacy id " . $legacyTypeId . "): removed in 1.26.40, no equivalent exists in the 2193 types Altay is built against"
+					"dropping bundle action (legacy id " . $legacyTypeId . "): removed in 1.26.40, no equivalent exists in the types Altay is built against"
 				);
 				continue;
 			}

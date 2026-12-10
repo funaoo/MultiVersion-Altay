@@ -26,7 +26,7 @@ class v844ItemStackResponsePacket extends ItemStackResponsePacket
 		$responses = $packet->getResponses();
 		ReflectionUtils::setProperty(ItemStackResponsePacket::class, $result, "responses", $responses);
 
-		v844Debug::log("ItemStackResponse", "translating " . count($responses) . " response(s) from 2193 to 844: " . v844Debug::summariseResponses($responses));
+		v844Debug::log("ItemStackResponse", "translating " . count($responses) . " response(s) from latest to 844: " . v844Debug::summariseResponses($responses));
 		v844Debug::log("ItemStackResponse", "slots: " . v844Debug::dumpResponses($responses));
 
 		return $result;
