@@ -2,7 +2,7 @@
 
 A PocketMine-MP plugin that lets players on different Minecraft Bedrock versions join the same server.
 
-It also includes a ready-to-use copy of [InvMenu]([https://github.com/Muqsit/InvMenu](https://github.com/funaoo/InvMenu)) in the same repository, so you don't need to install it separately.
+It also includes a ready-to-use copy of [InvMenu]([https://github.com/Muqsit/InvMenu] in the same repository, so you don't need to install it separately.
 
 ## Requirements
 
