@@ -2,6 +2,7 @@
 name: MultiVersion
 version: "1.0"
 api: 5.0.0
+author: Funao
 mcpe-protocol:
 - 2259
 - 844
